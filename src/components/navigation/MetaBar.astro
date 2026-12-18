@@ -1,27 +1,34 @@
 ---
-import { SITE } from '@data/site';
+import { getSite } from '@lib/site';
 
+const site = await getSite();
 const path = Astro.url.pathname;
 const home = path === '/';
-const current = SITE.nav.find((link) => path === link.href || path.startsWith(`${link.href}/`));
+
+/**
+ * Pages to link to, left empty until /projects exists in session 2. The home page is the CV, so on
+ * home the bar carries only the theme switcher: the name is the large mark directly below it.
+ */
+const nav: { label: string; href: string }[] = [];
+const current = nav.find((link) => path === link.href || path.startsWith(`${link.href}/`));
 ---
 
 <header class="ag-meta">
-  {home ? (
-    <span class="ag-meta__id ag-meta__id--role">{SITE.role}</span>
-  ) : (
+  {!home && (
     <a class="ag-meta__id" href="/">
-      {SITE.name}
+      {site.name}
     </a>
   )}
 
-  <nav class="ag-meta__nav" aria-label="primary">
-    {SITE.nav.map((link) => (
-      <a href={link.href} aria-current={link === current ? 'page' : undefined}>
-        {link.label}
-      </a>
-    ))}
-  </nav>
+  {nav.length > 0 && (
+    <nav class="ag-meta__nav" aria-label="primary">
+      {nav.map((link) => (
+        <a href={link.href} aria-current={link === current ? 'page' : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  )}
 
   <div class="ag-meta__theme" role="group" aria-label="theme">
     <button type="button" data-theme-btn="light" aria-pressed="false">

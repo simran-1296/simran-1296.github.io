@@ -1,26 +1,31 @@
 ---
 import ArrowLink from '@components/core/ArrowLink.astro';
-import { SITE } from '@data/site';
+import { getSite, profileLinks } from '@lib/site';
 
+const site = await getSite();
+const profiles = profileLinks(site);
 const year = new Date().getUTCFullYear();
 ---
 
 <footer class="ag-footer">
   <span class="ag-footer__left">{year}</span>
-  {SITE.socials.length > 0 && (
+  {profiles.length > 0 && (
     <nav class="ag-footer__links" aria-label="elsewhere">
-      {SITE.socials.map((social) => (
-        <ArrowLink href={social.url} external rel="me">
-          {social.label}
+      {profiles.map((profile) => (
+        <ArrowLink href={profile.url} external rel="me">
+          {profile.label}
         </ArrowLink>
       ))}
     </nav>
   )}
-  {SITE.email && (
+  {site.email && (
     <div class="ag-footer__contact">
-      <a class="ag-link" href={`mailto:${SITE.email}`}>
-        {SITE.email}
+      <a class="ag-link" href={`mailto:${site.email}`}>
+        {site.email}
       </a>
     </div>
   )}
+  <p class="ag-footer__credit">
+    Theme: <a class="ag-link" href="https://github.com/arpitflex/astro-structural">Structural</a> by Arpit (MIT)
+  </p>
 </footer>

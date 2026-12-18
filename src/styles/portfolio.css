@@ -1,0 +1,52 @@
+/* What this site needs and the Structural design system does not already have. Loaded after
+   design-system/styles.css, which is left as the theme ships it. */
+
+/* ── the CV header: the location line on the label columns, everything else on the content columns ── */
+.ag-head { margin-top: var(--gap-block); }
+.ag-head__meta {
+  grid-column: var(--col-label);
+  align-self: start;
+  padding: 0 var(--inset);
+  font: var(--type-mono);
+  font-stretch: var(--wdth-mono);
+  color: var(--fg-3);
+  text-wrap: pretty;
+}
+/* The links sit tight under the headline; the rows bring their own rules. */
+.ag-head .ag-linklist { margin-top: calc(var(--gap-block) * -1 + var(--gap-row)); }
+
+/* ── a text button: the CV download ── */
+.ag-button {
+  display: inline-flex;
+  gap: var(--gap-inline);
+  align-items: center;
+  min-height: var(--row-h);
+  box-sizing: border-box;
+  padding: var(--gap-rule) var(--gap-row);
+  border: var(--rule-item);
+  font: var(--type-label);
+  font-stretch: var(--wdth-mono);
+  color: var(--fg-1);
+  transition:
+    background var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+.ag-button:hover { background: var(--fg-1); color: var(--bg); }
+.ag-head__action { padding: 0 var(--inset); }
+
+/* ── the CV body ──
+   Every h2 of content/cv.md is turned into a section by src/lib/markdown-sections.ts. The summary
+   paragraph above the first h2 has no section of its own, so it is laid out here: the same six
+   content columns the prose uses, so both end on the same column line. */
+.ag-cv > p {
+  grid-column: 5 / 11;
+  margin-top: var(--gap-block);
+  padding: 0 var(--inset);
+  font: var(--type-body);
+  text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+  .ag-head__meta { grid-column: var(--col-full); margin-bottom: var(--gap-row); }
+  .ag-cv > p { grid-column: var(--col-full); }
+}

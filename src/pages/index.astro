@@ -1,9 +1,76 @@
 ---
+import { getEntry, render } from 'astro:content';
 import Layout from '@layouts/Layout.astro';
 import NameMark from '@components/navigation/NameMark.astro';
-import { SITE } from '@data/site';
+import { getSite, profileLinks } from '@lib/site';
+
+const site = await getSite();
+const cv = await getEntry('cv', 'cv');
+if (!cv) throw new Error('content/cv.md is missing');
+const { Content } = await render(cv);
+
+const contacts = [
+  ...(site.email ? [{ label: 'email', value: site.email, href: `mailto:${site.email}`, external: false }] : []),
+  ...profileLinks(site).map((profile) => ({
+    label: profile.label.toLowerCase(),
+    value: profile.value,
+    href: profile.url,
+    external: true
+  }))
+];
+
+/**
+ * The CV lives in content/ beside the words, not in public/, so there is one copy of it. Vite emits
+ * it with a content hash and hands back the URL. A glob rather than a plain import because the file
+ * is allowed not to exist: no file, no button.
+ */
+const pdfs = import.meta.glob<string>('../../content/*.pdf', { query: '?url', import: 'default', eager: true });
+const cvPdfName = site.cv_pdf?.replace(/^\.\//, '');
+const cvPdfUrl = cvPdfName ? pdfs[`../../content/${cvPdfName}`] : undefined;
 ---
 
 <Layout>
-  <NameMark>{SITE.name}</NameMark>
+  <NameMark>{site.name}</NameMark>
+
+  <div class="ag-row ag-head">
+    {site.location && <p class="ag-head__meta">{site.location}</p>}
+
+    <div class="ag-section__body">
+      {site.headline && <p class="ag-section__statement">{site.headline}</p>}
+
+      {contacts.length > 0 && (
+        <ul class="ag-linklist">
+          {contacts.map((contact) => (
+            <li>
+              <a
+                href={contact.href}
+                class="ag-linkrow"
+                target={contact.external ? '_blank' : undefined}
+                rel={contact.external ? 'me noopener noreferrer' : undefined}
+              >
+                <span class="ag-linkrow__k">{contact.label}</span>
+                <span class="ag-linkrow__v">
+                  {contact.value}
+                  {contact.external && <span aria-hidden="true">↗</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {cvPdfUrl && (
+        <p class="ag-head__action">
+          <a class="ag-button" href={cvPdfUrl} download={cvPdfName}>
+            Download CV
+            <span aria-hidden="true">↓</span>
+          </a>
+        </p>
+      )}
+    </div>
+  </div>
+
+  <div class="ag-row ag-cv">
+    <Content />
+  </div>
 </Layout>

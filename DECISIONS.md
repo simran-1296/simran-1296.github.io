@@ -10,3 +10,13 @@ One dated line per decision, mistake or fix: what, why, and how it was caught.
 - 2026-12-18: Hosting on GitHub Pages through GitHub Actions keeps code, pipeline and hosting in one place. A custom domain can come later.
 - 2026-12-18: Phone number left off the public CV. Upty slides with student numbers left out.
 - 2026-12-18: Tiles grouped into Projects and Experience, so Education can be added later as one more group. Outside-work line parked for now.
+- 2026-12-18: Scaffolded the theme with npm, not its pnpm set-up, since CLAUDE.md gates a task on `npm run build`. Its `engines.node >= 26` was relaxed to >= 22.23.4, which is what Astro 7 itself asks for; this machine runs node 24, so the original field would have warned on every install.
+- 2026-12-18: Dropped @astrojs/mdx, @astrojs/rss and Shiki highlighting with the sample docs. Nothing in `content/` is MDX or code, and Shiki's inline styles would have needed a looser content security policy. Caught by the build, which warned about Shiki and CSP on the first run.
+- 2026-12-18: Site copy moved out of the theme's `src/data/site.ts` into the `site` collection reading `content/site.md`, so the layout, meta bar and footer all draw on the same file as the pages. CLAUDE.md says copy never lives in components.
+- 2026-12-18: Kept the light/dark toggle. It is a feature, so the "no client-side JavaScript" rule does not bite, and Astro hashes both scripts into the CSP automatically.
+- 2026-12-18: Headshot left out of the CV page and not copied from `resources/`. Simran wants it on a separate About me page with a short bio, written later. CLAUDE.md updated to match.
+- 2026-12-18: The Download CV button resolves the PDF with `import.meta.glob`, not a plain import, so a missing file hides the button instead of failing the build. Verified by renaming the PDF away and rebuilding.
+- 2026-12-18: The CV PDF is served from `content/`, not copied into `public/`, so there is one copy of it. Vite emits it with a content hash and the link keeps the original file name for the download.
+- 2026-12-18: Deleted the theme's FactGrid. Session 2's fact panel has to hold lists and a grade table, which its `Record<string, string>` cannot.
+- 2026-12-18: Nav bar left empty this session. `/projects` does not exist yet, and session 3 adds an internal link check that a dead link would fail.
+- 2026-12-18: `astro check` was reading `resources/`, which CLAUDE.md puts off limits, and reported type hints on Upty's source. Excluded `resources/` in `tsconfig.json` and added `content/` and `resources/` to `.prettierignore` so no tool reformats Simran's words. Caught by running `npm run check`.

@@ -3,9 +3,10 @@
   "compilerOptions": {
     "paths": {
       "@components/*": ["./src/components/*"],
-      "@data/*": ["./src/data/*"],
       "@layouts/*": ["./src/layouts/*"],
       "@lib/*": ["./src/lib/*"]
     }
-  }
+  },
+  // resources/ is private source material and must never be read by tooling; the rest is build output.
+  "exclude": ["resources", "dist", ".astro", "node_modules"]
 }
