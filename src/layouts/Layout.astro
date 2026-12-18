@@ -24,6 +24,15 @@ const origin = siteUrl.origin;
 const personNodeId = personId(siteUrl);
 const profiles = [site.linkedin, site.github].filter(Boolean) as string[];
 
+/**
+ * The social preview card, public/og.png. Sharers fetch it from outside the page, so the URL has
+ * to be absolute: built from Astro.site rather than written out, which keeps it right if SITE_URL
+ * ever points the build somewhere else. The card shows the name above the headline, and the alt
+ * text reads those same two lines back rather than restating them in words of its own.
+ */
+const ogImage = new URL('/og.png', siteUrl).href;
+const ogImageAlt = [site.name, site.headline].filter(Boolean).join(': ');
+
 const person: Record<string, unknown> = {
   '@type': 'Person',
   '@id': personNodeId,
@@ -66,7 +75,11 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': [website, person, .
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}
     <meta property="og:site_name" content={site.name} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
