@@ -15,6 +15,23 @@
 /* The links sit tight under the headline; the rows bring their own rules. */
 .ag-head .ag-linklist { margin-top: calc(var(--gap-block) * -1 + var(--gap-row)); }
 
+/* ── the footer credit: its own row under the year, links and email ── */
+.ag-footer__credit {
+  grid-column: var(--col-label);
+  grid-row: 2;
+  margin-top: var(--gap-row);
+  padding-left: var(--inset);
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.ag-footer__credit .ag-link { color: inherit; }
+.ag-footer__credit .ag-link:hover { color: var(--fg-1); }
+
+@media (max-width: 600px) {
+  /* The bar is already two rows here: the links take row 2, so the credit takes row 3. */
+  .ag-footer__credit { grid-column: var(--col-full); grid-row: 3; }
+}
+
 /* ── a text button: the CV download ── */
 .ag-button {
   display: inline-flex;
