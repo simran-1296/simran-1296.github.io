@@ -1,8 +1,7 @@
 // @ts-check
 import { readFileSync } from 'node:fs';
 import { env } from 'node:process';
-import { defineConfig, envField } from 'astro/config';
-import mdx from '@astrojs/mdx';
+import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import { sections } from './src/lib/markdown-sections';
@@ -22,23 +21,19 @@ const themeInit = {
 };
 
 export default defineConfig({
-  // Update this to your production domain before deploying (or set SITE_URL in CI).
-  site: env.SITE_URL || 'https://example.com',
+  // The GitHub Pages user site. CI can override it with SITE_URL.
+  site: env.SITE_URL || 'https://simran-1296.github.io',
 
-  // Clean URLs without trailing slashes. If using Cloudflare Workers, wrangler.jsonc sets
-  // html_handling to drop-trailing-slash so dist/about/index.html is served at /about.
+  // Clean URLs without trailing slashes.
   trailingSlash: 'never',
 
-  integrations: [themeInit, mdx(), sitemap()],
+  integrations: [themeInit, sitemap()],
 
   markdown: {
-    // Every h2 in a doc becomes a section on the grid, like the rest of the site.
+    // Every h2 in content/ becomes a section on the grid, like the rest of the site.
     processor: satteri({ hastPlugins: [sections()] }),
-    shikiConfig: {
-      // Both themes are emitted as CSS variables; the stylesheet picks one with light-dark().
-      themes: { light: 'github-light', dark: 'github-dark' },
-      defaultColor: false
-    }
+    // No code on this site, and Shiki's inline styles would need a looser CSP.
+    syntaxHighlight: false
   },
 
   security: {
@@ -47,19 +42,12 @@ export default defineConfig({
     csp: {
       directives: ["default-src 'self'", "base-uri 'self'", "object-src 'none'", "form-action 'none'"],
       styleDirective: {
-        // Shiki tokens and the trace lanes are positioned with style attributes.
+        // The design system positions a few elements with style attributes.
         resources: [
           { resource: "'self'", kind: 'element' },
           { resource: "'unsafe-inline'", kind: 'attribute' }
         ]
       }
-    }
-  },
-
-  env: {
-    schema: {
-      // Read at build time to draw the live GitHub commit field when githubUsers is set.
-      GITHUB_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true })
     }
   }
 });
