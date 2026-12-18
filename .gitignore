@@ -1,0 +1,16 @@
+# Source files and personal notes: never published
+resources/
+START-HERE.md
+
+# System and build files
+.DS_Store
+node_modules/
+dist/
+.astro/
+.env
+
+# Logs and editor files
+*.log
+.env.*
+!.env.example
+.idea/

@@ -1,0 +1,33 @@
+# Portfolio site: Simran Singh
+
+A two-page portfolio for software engineering roles in applied AI. Visitors should see the CV in seconds and be able to dig into the projects.
+
+## Stack
+- Astro, built on the Structural theme (github.com/arpitflex/astro-structural, MIT). Keep its LICENSE, fonts and CSS. No Tailwind, no UI framework, and no client-side JavaScript unless a feature needs it.
+- Static build, deployed to GitHub Pages from the public repo `simran-1296.github.io` by a GitHub Actions workflow.
+
+## Content rules (most important)
+- All words and images live in `content/` as Markdown with frontmatter, read through Astro content collections. Never hard-code copy in components.
+- Use the text exactly as written. Never invent, reword or "improve" it. If something looks missing or wrong, ask me.
+- Hide any field, section or link that is empty or whose file doesn't exist yet (headshot, CV PDF, grade, learned, links with no url).
+- Never open files in `resources/` (PDFs, videos, code). Everything the site needs is in `content/`. One exception: if an image with "headshot" in its name appears in `resources/`, copy it to `content/headshot.jpg`. Keep `resources/` and `START-HERE.md` git-ignored.
+- British English. No em dashes in any UI text you write.
+
+## Pages (v1)
+- `/` CV page: header from `content/site.md` (name, headline, location line, email, LinkedIn, GitHub, headshot), then `content/cv.md` word for word, and a "Download CV" button (only if `content/Simran_Singh_CV.pdf` exists). Project titles in the CV link to their project pages.
+- `/projects` (heading: Projects and experience): logo tiles for `content/projects/*.md`, in sections by `group` (Projects, then Experience; Education comes later), each sorted by `order`.
+- `/projects/[slug]`: one page per entry. It opens with the colour block holding the logo, title and tagline, then the links as buttons, then the written sections. Other frontmatter renders as a fact panel (context, date, role, team, stack, grade, grades, feedback, website); `images` render as a captioned gallery using each `alt`.
+- Delete everything else the theme ships with (sample posts, bio, career data, docs, trace, RSS) so none of the theme author's content is published. Footer credit: "Theme: Structural by Arpit (MIT)".
+
+## Design
+- Keep Structural's grid, type and ink-on-paper look as the base.
+- Project pages open with a full-width block in the project's `colour` and a very large title. Projects without a `colour` use the paper background.
+- Project tiles show the logo large. Relay and Upty tiles use their colour; Kelvin Rooms and The Mavericks stay on paper, since their logos are dark on white.
+- WCAG AA contrast, visible focus states and alt text on every image.
+- Check every page at 375px and 1280px wide.
+
+## How we work
+- For each task, propose a plan and wait for my OK before editing.
+- One task per session. Commit after each working step.
+- `npm run build` must pass before you say a task is done.
+- Append one dated line to `DECISIONS.md` for every decision, mistake or fix: what, why, and how it was caught.
