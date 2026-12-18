@@ -1,0 +1,22 @@
+---
+/**
+ * A part of the CV: its label in mono, a hairline running out to the right, then the entries.
+ * The label comes from cv.yaml, so the CV decides what its own parts are called.
+ */
+interface Props {
+  label: string;
+  /** Education sits 32px between rows rather than 36px, as the design has it. */
+  tight?: boolean;
+}
+
+const { label, tight = false } = Astro.props;
+---
+
+<section class="ag-cv-section">
+  <div class="ag-cv-section__head">
+    <h2 class="ag-cv-section__label">{label}</h2>
+  </div>
+  <div class:list={['ag-cv-section__items', { 'ag-cv-section__items--tight': tight }]}>
+    <slot />
+  </div>
+</section>

@@ -1,19 +1,281 @@
 /* What this site needs and the Structural design system does not already have. Loaded after
    design-system/styles.css, which is left as the theme ships it. */
 
-/* ── the CV header: the location line on the label columns, everything else on the content columns ── */
-.ag-head { margin-top: var(--gap-block); }
-.ag-head__meta {
-  grid-column: var(--col-label);
-  align-self: start;
+:root {
+  /* The one accent, for the CV download button and the timeline badges. Never used for body text:
+     #5E6AD2 on light paper is 3.8:1, which is fine for a 2px ring and short of AA for words. */
+  --accent: light-dark(#5e6ad2, #8c96f0);
+  --accent-ink: light-dark(#ffffff, #131312);
+
+  /* The summary's grey, from the design (dark #a8a8a8). Its light counterpart is a step darker
+     than --fg-3 so it keeps the same relationship to the page: 6.2:1 on paper, 7.8:1 on ink. */
+  --cv-bio: light-dark(#5a5a56, #a8a8a8);
+  /* The pill border around the education modules. Stronger than --line-row, well short of ink. */
+  --cv-pill-line: light-dark(rgb(19 19 18 / 20%), rgb(236 236 231 / 20%));
+
+  --cv-badge: 44px;        /* the disc on the spine */
+  --cv-badge-logo: 32px;
+  --cv-badge-top: -9px;    /* lifts the disc so it sits on the title's optical centre */
+  --cv-date-col: 170px;
+  --cv-gap-col: 18px;
+  --cv-gap-entry: 36px;    /* between entries, and so how far the spine runs past one */
+}
+
+/* ── the column grid ──
+   Option B has no grid behind it, so the lines come off the page and stay on the meta bar and the
+   footer, which still sit on the columns. The page keeps its 1px right border, now transparent, so
+   nothing shifts; the shadow redraws that last line only where the grid is still shown. */
+.ag-page__grid {
+  background-image: none;
+  border-right-color: transparent;
+}
+.ag-meta,
+.ag-footer {
+  background-image: var(--grid-lines);
+  box-shadow: 1px 0 0 var(--line-grid);
+}
+
+/* ── the CV ── */
+.ag-cv {
+  grid-column: var(--col-full);
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  min-width: 0;
   padding: 0 var(--inset);
-  font: var(--type-mono);
+}
+
+/* ── the header: the name, then everything else under it ── */
+.ag-cv-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ag-cv-head .ag-name {
+  margin-left: calc(var(--name-bearing) * -1);
+  padding-left: 0;
+  font-size: clamp(40px, 8vw, 96px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.ag-cv-head__headline {
+  margin-top: 6px;
+  font: var(--fw-mono-strong) 13px/1.6 var(--font-mono);
+  font-stretch: var(--wdth-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.ag-cv-head__location {
+  font: var(--fw-mono) 12px/1.6 var(--font-mono);
   font-stretch: var(--wdth-mono);
   color: var(--fg-3);
   text-wrap: pretty;
 }
-/* The links sit tight under the headline; the rows bring their own rules. */
-.ag-head .ag-linklist { margin-top: calc(var(--gap-block) * -1 + var(--gap-row)); }
+.ag-cv-head__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin-top: 12px;
+}
+.ag-cv-head__link {
+  gap: 5px;
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-color: var(--fg-3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--underline-offset);
+}
+.ag-cv-head__summary {
+  max-width: 920px;
+  margin-top: 28px;
+  font: var(--fw-text) 15px/1.6 var(--font-sans);
+  color: var(--cv-bio);
+  text-wrap: pretty;
+}
+/* A link inside the summary keeps the paragraph's face, so only the arrow marks it out. */
+.ag-cv-head__summarylink {
+  gap: 3px;
+  font: inherit;
+  color: var(--fg-1);
+  text-decoration: underline;
+  text-decoration-color: var(--fg-3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--underline-offset);
+}
+
+/* ── the download button: the one piece of accent on the page ── */
+.ag-button {
+  display: inline-flex;
+  gap: var(--gap-inline);
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--accent);
+  font: 600 12px/1 var(--font-mono);
+  font-stretch: var(--wdth-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  transition: opacity var(--dur) var(--ease);
+}
+.ag-button:hover { opacity: 0.85; }
+
+/* ── a part of the CV: label, hairline, entries ── */
+.ag-cv-section {
+  display: grid;
+  row-gap: 28px;
+}
+.ag-cv-section__head {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.ag-cv-section__head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line-row);
+}
+.ag-cv-section__label {
+  font: var(--fw-mono-strong) 12px/1.6 var(--font-mono);
+  font-stretch: var(--wdth-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.ag-cv-section__items {
+  display: grid;
+  row-gap: var(--cv-gap-entry);
+}
+.ag-cv-section__items--tight { --cv-gap-entry: 32px; }
+
+/* ── one entry: date, badge, words ── */
+.ag-cv-entry {
+  display: grid;
+  grid-template-columns: var(--cv-date-col) var(--cv-badge) minmax(0, 1fr);
+  column-gap: var(--cv-gap-col);
+}
+.ag-cv-entry__meta {
+  padding-top: 3px;
+  font: var(--fw-mono) 12px/1.6 var(--font-mono);
+  font-stretch: var(--wdth-mono);
+  color: var(--fg-3);
+  text-align: right;
+}
+/* Skills and Continuous learning: a label where the date goes, and no badge to hold a column. */
+.ag-cv-entry--plain .ag-cv-entry__body { grid-column: 3; }
+
+.ag-cv-entry__rail { position: relative; }
+.ag-cv-entry__line {
+  position: absolute;
+  top: 0;
+  bottom: calc(var(--cv-gap-entry) * -1);
+  left: calc(var(--cv-badge) / 2 - 0.5px);
+  width: 1px;
+  background: var(--line-row);
+}
+.ag-cv-badge {
+  position: absolute;
+  top: var(--cv-badge-top);
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--cv-badge);
+  height: var(--cv-badge);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: #ffffff;  /* the logos are drawn dark on white, in both themes */
+  overflow: hidden;
+}
+.ag-cv-badge__logo {
+  width: var(--cv-badge-logo);
+  height: var(--cv-badge-logo);
+  object-fit: contain;
+}
+.ag-cv-badge__dot {
+  width: var(--mark);
+  height: var(--mark);
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.ag-cv-entry__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ag-cv-entry__title {
+  font: var(--fw-title) 19px/1.3 var(--font-sans);
+  color: var(--fg-1);
+  text-wrap: pretty;
+}
+.ag-cv-entry__org {
+  font: var(--fw-text) 16px/1.45 var(--font-sans);
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.ag-cv-entry__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin-top: 4px;
+}
+.ag-cv-entry__link {
+  gap: 5px;
+  font-size: 12px;
+  text-decoration: underline;
+  text-decoration-color: var(--fg-3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: var(--underline-offset);
+}
+.ag-cv-entry__bullets {
+  display: grid;
+  row-gap: 8px;
+  max-width: 80ch;
+  margin-top: 10px;
+  padding-left: 18px;
+  font: var(--fw-text) 15.5px/1.6 var(--font-sans);
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.ag-cv-entry__detail {
+  max-width: 80ch;
+  margin-top: 6px;
+  font: var(--fw-text) 15px/1.6 var(--font-sans);
+  color: var(--fg-3);
+  text-wrap: pretty;
+}
+.ag-cv-entry__items {
+  max-width: 80ch;
+  font: var(--fw-text) 15.5px/1.6 var(--font-sans);
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.ag-cv-entry__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
+}
+.ag-cv-entry__tag {
+  padding: 5px 12px;
+  border: 1px solid var(--cv-pill-line);
+  border-radius: 999px;
+  font-size: 13.5px;
+  color: var(--fg-2);
+}
 
 /* ── the footer credit: its own row under the year, links and email ── */
 .ag-footer__credit {
@@ -32,38 +294,23 @@
   .ag-footer__credit { grid-column: var(--col-full); grid-row: 3; }
 }
 
-/* ── a text button: the CV download ── */
-.ag-button {
-  display: inline-flex;
-  gap: var(--gap-inline);
-  align-items: center;
-  min-height: var(--row-h);
-  box-sizing: border-box;
-  padding: var(--gap-rule) var(--gap-row);
-  border: var(--rule-item);
-  font: var(--type-label);
-  font-stretch: var(--wdth-mono);
-  color: var(--fg-1);
-  transition:
-    background var(--dur) var(--ease),
-    color var(--dur) var(--ease);
-}
-.ag-button:hover { background: var(--fg-1); color: var(--bg); }
-.ag-head__action { padding: 0 var(--inset); }
-
-/* ── the CV body ──
-   Every h2 of content/cv.md is turned into a section by src/lib/markdown-sections.ts. The summary
-   paragraph above the first h2 has no section of its own, so it is laid out here: the same six
-   content columns the prose uses, so both end on the same column line. */
-.ag-cv > p {
-  grid-column: 5 / 11;
-  margin-top: var(--gap-block);
-  padding: 0 var(--inset);
-  font: var(--type-body);
-  text-wrap: pretty;
-}
-
-@media (max-width: 760px) {
-  .ag-head__meta { grid-column: var(--col-full); margin-bottom: var(--gap-row); }
-  .ag-cv > p { grid-column: var(--col-full); }
+/* ── under 640px: one column, the date above the title, a smaller badge ── */
+@media (max-width: 640px) {
+  :root {
+    --cv-badge: 32px;
+    --cv-badge-logo: 24px;
+    --cv-badge-top: -4px;
+    --cv-gap-col: 14px;
+  }
+  .ag-cv { gap: 44px; }
+  .ag-cv-entry {
+    grid-template-columns: var(--cv-badge) minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  .ag-cv-entry__meta {
+    grid-column: 1 / -1;
+    padding-top: 0;
+    text-align: left;
+  }
+  .ag-cv-entry--plain .ag-cv-entry__body { grid-column: 1 / -1; }
 }

@@ -3,8 +3,10 @@ import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'a'> {
   href: string;
-  /** ↗ instead of → */
+  /** ↗ instead of →, and opens in a new tab. */
   external?: boolean;
+  /** Pick the arrow directly: a link to a page of this site can still end in ↗. */
+  arrow?: 'ne' | 'right';
   /** ← before the text instead of an arrow after it */
   back?: boolean;
   /** Grey at rest, ink on hover. */
@@ -14,6 +16,7 @@ interface Props extends HTMLAttributes<'a'> {
 // `slot` names the parent's slot; it is not an attribute for the anchor.
 const {
   external = false,
+  arrow,
   back = false,
   quiet = false,
   class: className,
@@ -36,5 +39,5 @@ const rel = (() => {
 <a class:list={['ag-link', { 'ag-link--quiet': quiet }, className]} target={target} rel={rel} {...rest}>
   {back && <span aria-hidden="true">←</span>}
   <slot />
-  {!back && <span aria-hidden="true">{external ? '↗' : '→'}</span>}
+  {!back && <span aria-hidden="true">{(arrow ?? (external ? 'ne' : 'right')) === 'ne' ? '↗' : '→'}</span>}
 </a>

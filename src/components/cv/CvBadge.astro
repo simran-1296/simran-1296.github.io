@@ -1,0 +1,17 @@
+---
+/**
+ * The mark on the CV timeline: a white disc with an accent ring, holding the entry's logo.
+ * The disc stays white in both themes because the logos are drawn dark on white.
+ * With no logo file in content/ yet, the same disc holds a small accent dot.
+ */
+interface Props {
+  /** The logo's URL, from logoUrl(). Nothing means the dot. */
+  logo?: string;
+}
+
+const { logo } = Astro.props;
+---
+
+<span class="ag-cv-badge">
+  {logo ? <img class="ag-cv-badge__logo" src={logo} alt="" width="32" height="32" /> : <span class="ag-cv-badge__dot"></span>}
+</span>
