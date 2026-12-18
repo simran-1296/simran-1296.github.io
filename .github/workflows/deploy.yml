@@ -1,0 +1,59 @@
+# Builds the site, checks it, and publishes it to GitHub Pages on every push to main.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # So the site can be redeployed by hand from the Actions tab without a new commit.
+  workflow_dispatch:
+
+# What deploy-pages needs: write the Pages deployment, and prove who it is to the Pages API.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time. A push mid-deploy queues rather than races, and nothing in flight is
+# cancelled, so main and the live site cannot end up disagreeing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          # The version this is developed on. package.json asks for >= 22.23.4.
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # The same three commands as locally: types, then the build, then the links in what it built.
+      - run: npm run check
+      - run: npm run build
+      - run: npm run check:links
+
+      - uses: actions/configure-pages@v6
+        with:
+          # Turns Pages on for the repo if it is not on already, so a fresh clone of this
+          # repo deploys without anyone opening the settings.
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

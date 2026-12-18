@@ -14,9 +14,17 @@ npm install
 npm run dev     # http://localhost:4321
 npm run build   # static output in dist/
 npm run check   # type-check the content collections and components
+npm run check:links  # check every internal link in dist/ against the files that were built
 ```
 
 Requires Node 22.23.4 or newer.
+
+## Deploying
+
+Every push to `main` runs [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml), which
+type-checks, builds, checks the built pages for dead internal links, and publishes `dist/` to
+GitHub Pages at <https://simran-1296.github.io>. The same deploy can be run by hand from the
+Actions tab.
 
 ## Licensing
 
