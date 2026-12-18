@@ -16,6 +16,7 @@ projects:
     page: "/projects/relay"
     meta: "MSc Dissertation Project"
     logo: "projects/relay/logo.svg"
+    logo_scale: 0.8
     links:
       - label: "relay-xzhj.onrender.com"
         url: "https://relay-xzhj.onrender.com"
@@ -87,7 +88,7 @@ education:
     results:
       - "GPA 3.76 / 4"
     date: "December 2021"
-    logo: "logos/iiit-bangalore.png"
+    logo: "logos/iiit-bangalore.svg"
     detail: "Cloud data pipelines on AWS (RDS, Spark, Redshift) for a bank's ATM data, real-time KPI processing with Kafka, and credit risk analysis"
   - title: "PG Diploma in Sustainability Science"
     org: "IGNOU, India"

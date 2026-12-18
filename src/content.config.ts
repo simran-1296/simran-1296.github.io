@@ -25,6 +25,12 @@ const site = defineCollection({
   })
 });
 
+/**
+ * How much of the badge a logo fills, where 1 is the full 32px. A mark drawn to the edges of its
+ * own file needs a little less, so it sits inside the disc with some air around it.
+ */
+const logoScale = z.number().positive().max(1).optional();
+
 /** A link under a project title: the words to show and where they go. */
 const link = z.object({
   label: z.string(),
@@ -57,6 +63,7 @@ const cvSchema = z.object({
         /** Shown where a date would go: "MSc Dissertation Project". */
         meta: z.string().optional(),
         logo: z.string().optional(),
+        logo_scale: logoScale,
         links: z.array(link).default([]),
         bullets: z.array(z.string()).default([])
       })
@@ -69,6 +76,7 @@ const cvSchema = z.object({
         org: z.string().optional(),
         dates: z.string().optional(),
         logo: z.string().optional(),
+        logo_scale: logoScale,
         bullets: z.array(z.string()).default([])
       })
     )
@@ -82,6 +90,7 @@ const cvSchema = z.object({
         results: z.array(z.string()).default([]),
         date: z.string().optional(),
         logo: z.string().optional(),
+        logo_scale: logoScale,
         /** Modules, shown as pills. */
         tags: z.array(z.string()).default([]),
         detail: z.string().optional()

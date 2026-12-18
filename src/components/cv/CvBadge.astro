@@ -7,11 +7,24 @@
 interface Props {
   /** The logo's URL, from logoUrl(). Nothing means the dot. */
   logo?: string;
+  /** How much of the badge the logo fills, from cv.yaml's `logo_scale`. 1 is the full 32px. */
+  scale?: number;
 }
 
-const { logo } = Astro.props;
+const { logo, scale } = Astro.props;
 ---
 
 <span class="ag-cv-badge">
-  {logo ? <img class="ag-cv-badge__logo" src={logo} alt="" width="32" height="32" /> : <span class="ag-cv-badge__dot"></span>}
+  {logo ? (
+    <img
+      class="ag-cv-badge__logo"
+      src={logo}
+      alt=""
+      width="32"
+      height="32"
+      style={scale ? `--cv-badge-logo-scale: ${scale}` : undefined}
+    />
+  ) : (
+    <span class="ag-cv-badge__dot"></span>
+  )}
 </span>

@@ -22,17 +22,12 @@
 }
 
 /* ── the column grid ──
-   Option B has no grid behind it, so the lines come off the page and stay on the meta bar and the
-   footer, which still sit on the columns. The page keeps its 1px right border, now transparent, so
-   nothing shifts; the shadow redraws that last line only where the grid is still shown. */
+   Option B has nothing behind it, so the theme's visible column grid is off, the meta bar and the
+   footer included. The page keeps its 1px right border, now transparent, so nothing shifts.
+   To bring the grid back, drop these two declarations. */
 .ag-page__grid {
   background-image: none;
   border-right-color: transparent;
-}
-.ag-meta,
-.ag-footer {
-  background-image: var(--grid-lines);
-  box-shadow: 1px 0 0 var(--line-grid);
 }
 
 /* ── the CV ── */
@@ -197,8 +192,9 @@
   overflow: hidden;
 }
 .ag-cv-badge__logo {
-  width: var(--cv-badge-logo);
-  height: var(--cv-badge-logo);
+  /* cv.yaml's `logo_scale` sets --cv-badge-logo-scale on the image when a mark needs more air. */
+  width: calc(var(--cv-badge-logo) * var(--cv-badge-logo-scale, 1));
+  height: calc(var(--cv-badge-logo) * var(--cv-badge-logo-scale, 1));
   object-fit: contain;
 }
 .ag-cv-badge__dot {

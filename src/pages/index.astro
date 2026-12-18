@@ -78,7 +78,7 @@ const cvPdfUrl = cvPdfName ? pdfs[`../../content/${cvPdfName}`] : undefined;
     {projectRows.length > 0 && (
       <CvSection label={headings.projects}>
         {projectRows.map((project, index) => (
-          <CvEntry meta={project.meta} logo={project.logo} last={index === projectRows.length - 1}>
+          <CvEntry meta={project.meta} logo={project.logo} logoScale={project.logo_scale} last={index === projectRows.length - 1}>
             <h3 class="ag-cv-entry__title">
               {project.href ? (
                 <ArrowLink href={project.href} arrow="ne">
@@ -112,7 +112,7 @@ const cvPdfUrl = cvPdfName ? pdfs[`../../content/${cvPdfName}`] : undefined;
     {experienceRows.length > 0 && (
       <CvSection label={headings.experience}>
         {experienceRows.map((role, index) => (
-          <CvEntry meta={role.dates} logo={role.logo} last={index === experienceRows.length - 1}>
+          <CvEntry meta={role.dates} logo={role.logo} logoScale={role.logo_scale} last={index === experienceRows.length - 1}>
             <h3 class="ag-cv-entry__title">{role.role}</h3>
             {role.org && <p class="ag-cv-entry__org">{role.org}</p>}
             {role.bullets.length > 0 && (
@@ -130,7 +130,7 @@ const cvPdfUrl = cvPdfName ? pdfs[`../../content/${cvPdfName}`] : undefined;
     {educationRows.length > 0 && (
       <CvSection label={headings.education} tight>
         {educationRows.map((course, index) => (
-          <CvEntry meta={course.date} logo={course.logo} last={index === educationRows.length - 1}>
+          <CvEntry meta={course.date} logo={course.logo} logoScale={course.logo_scale} last={index === educationRows.length - 1}>
             <h3 class="ag-cv-entry__title">{course.title}</h3>
             {(course.org || course.results.length > 0) && (
               <p class="ag-cv-entry__org">
