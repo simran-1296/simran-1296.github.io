@@ -60,7 +60,7 @@ Relay is inspired by Linear.
 - Engineered the agent loop on the Anthropic API using tool calling, orchestrated runs through a PostgreSQL job queue, and built in guardrails (turn and token limits), human review before merge, and observability (an append-only log of every agent action).
 - Added worker heartbeats and run cancellation, so a stuck or crashed run fails cleanly instead of hanging.
 - Protected quality and reliability with 105 automated tests and a type-check, lint and test gate on 25 agent pull requests.
-- Evaluated single- and multi-agent set-ups over 32 runs on 15 tickets with expected outcomes set in advance, labelling failures (MAST taxonomy) by hand and with a blind LLM-as-a-judge: 11 tickets got mergeable code, but run status was a poor guide to quality.
+- Evaluated four set-ups (single agent, writer plus reviewer, two agents in parallel on different tickets, Haiku in place of Sonnet) over 32 runs on 15 tickets, with expected outcomes set in advance and failures labelled (MAST taxonomy) by hand and with a blind LLM-as-a-judge: 11 tickets got mergeable code, but run status was a poor guide to quality.
 - Diagnosed and fixed a token budget that re-counted the conversation every turn, cutting runs short (102k counted, not 13k).
 
 ## How I evaluated it
