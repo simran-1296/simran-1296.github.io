@@ -1,6 +1,6 @@
 ---
 title: Relay
-tagline: Agentic Project Management Platform
+tagline: Agentic AI Platform for Software Development
 context: MSc Dissertation Project, University of Glasgow
 dissertation_title: "Relay: An Agentic Project-management Tracker built using Dogfooding"
 date: September 2026
@@ -56,12 +56,13 @@ Relay is inspired by Linear.
 
 ## What I built
 
-- Built, tested and deployed a full-stack project tracker (TypeScript, Node.js, React, PostgreSQL) where Claude Sonnet and Haiku agents, given a ticket, write code in a no-network Docker clone of the repository and open GitHub pull requests for human review.
-- Engineered the agent loop on the Anthropic API using tool calling, orchestrated runs through a PostgreSQL job queue, and built in guardrails (turn and token limits), human review before merge, and observability (an append-only log of every agent action).
-- Added worker heartbeats and run cancellation, so a stuck or crashed run fails cleanly instead of hanging.
-- Protected quality and reliability with 105 automated tests and a type-check, lint and test gate on 25 agent pull requests.
-- Evaluated four set-ups (single agent, writer plus reviewer, two agents in parallel on different tickets, Haiku in place of Sonnet) over 32 runs on 15 tickets, with expected outcomes set in advance and failures labelled (MAST taxonomy) by hand and with a blind LLM-as-a-judge: 11 tickets got mergeable code, but run status was a poor guide to quality.
-- Diagnosed and fixed a token budget that re-counted the conversation every turn, cutting runs short (102k counted, not 13k).
+- Designed, built and deployed a full-stack platform using TypeScript, Node.js, React and PostgreSQL, enabling Claude agents to autonomously implement tickets in network-isolated Docker environments and submit GitHub pull requests for human review.
+- Engineered the agent harness using the Anthropic API and tool calling, orchestrating agent execution through a PostgreSQL job queue. Implemented guardrails (turn, token limits), human approval before merging and an append-only event log for observability.
+- Implemented worker heartbeats, failure detection and cancellation to ensure graceful termination of stalled or interrupted runs.
+- Developed 105 automated tests and put every agent-generated pull request through type-check, lint and test quality gates.
+- Designed and conducted LLM evaluations across four single- and multi-agent configurations using Claude Sonnet and Haiku, covering 32 runs on 15 development tickets. Assessed outputs against predefined acceptance criteria and classified failure modes using the MAST taxonomy through manual and blind LLM-as-a-judge evaluations.
+- Agents produced mergeable code for 11 of 15 tickets, with four of nine runs marked as failed still passing acceptance tests.
+- Diagnosed and resolved a token-accounting issue causing premature agent termination. Refined agent instructions to reduce average turns per run by 28%, from 15.7 to 11.3.
 
 ## How I evaluated it
 

@@ -9,4 +9,4 @@ logo: ./kelvin-rooms/logo.png
 website: https://kelvinrooms.shop
 ---
 
-- Building AI-powered workflows with the founder, such as Claude skills that check Shopify product drafts and social media copy against the brand voice, helping a two-brand retail and events business adopt AI in day-to-day work.
+- Developed custom Claude skills to automate content validation across two retail brands, evaluating Shopify product listings and social media content against brand-specific guidelines and reducing reliance on founder-led reviews.

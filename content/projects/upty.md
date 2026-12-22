@@ -65,8 +65,8 @@ A monitoring platform that checks websites and APIs on a schedule, logs their st
 
 ## What I did
 
-- Led the project and built the back end of a monitoring platform (Python, Django REST Framework, React, PostgreSQL) that checks websites and APIs on a schedule, logs their status and response times, and opens an incident automatically when one goes down.
-- Designed its REST API and data model, tested its outage-detection logic, and deployed it on Render with push-to-deploy releases.
+- Led the development of a full-stack website and API monitoring platform, engineering the Python backend with Django REST Framework and PostgreSQL to automate health checks, response-time monitoring and incident creation.
+- Designed the REST API and database schema, tested outage-detection logic and configured automated deployments on Render.
 
 ## How it works
 
